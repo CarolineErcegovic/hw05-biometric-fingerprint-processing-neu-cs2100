@@ -56,4 +56,18 @@ class TestLogin(unittest.TestCase):
         test_fp = Fingerprint(data2, "Mini", 2025, 2, 2)
 
         self.assertTrue(login.authenticate(test_fp, match_threshold=0.5))
-        
+    
+    def test_locked_out_before_attempt(self) -> None:
+        """Test that authentication immediately raises error if already locked out."""
+        wrong = Fingerprint([["X", "Y"], ["Z", "W"]], "Other", 2024, 2, 2)
+
+        self.login.authenticate(wrong)
+        self.login.authenticate(wrong)
+
+        try:
+            self.login.authenticate(wrong)
+        except MaxTriesExceededError:
+            pass
+
+        with self.assertRaises(MaxTriesExceededError):
+            self.login.authenticate(wrong)
