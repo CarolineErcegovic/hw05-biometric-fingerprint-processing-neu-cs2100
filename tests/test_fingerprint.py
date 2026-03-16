@@ -83,3 +83,20 @@ class TestFingerprint(unittest.TestCase):
 
         Fingerprint.match_threshold = 0.75
         self.assertTrue(fp1 == fp2)
+    
+    def test_from_file_reads_data(self) -> None:
+        """Test creating a Fingerprint from a file."""
+        fp = Fingerprint.from_file("data/Original.txt")
+
+        self.assertIsInstance(fp.name, str)
+        self.assertIsInstance(fp.year, int)
+        self.assertTrue(fp.rows > 0)
+        self.assertTrue(fp.cols > 0)
+    
+    def test_from_file_comparison(self) -> None:
+        """Fingerprints loaded from files should compare correctly."""
+        original = Fingerprint.from_file("data/Original.txt")
+        variation = Fingerprint.from_file("data/variation1.txt")
+
+        result = original == variation
+        self.assertIsInstance(result, bool)

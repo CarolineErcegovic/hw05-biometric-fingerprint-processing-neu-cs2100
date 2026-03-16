@@ -139,7 +139,7 @@ class Fingerprint:
         match_count: int = 0
 
         for r in range(self._rows):
-            for c in range(self._cols):
+            for c in range(min(len(self._data[r]), len(other._data[r]))):
                 if self._data[r][c] == other._data[r][c]:
                     match_count += 1
 
