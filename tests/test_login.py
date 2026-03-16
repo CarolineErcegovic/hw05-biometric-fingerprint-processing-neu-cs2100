@@ -71,3 +71,15 @@ class TestLogin(unittest.TestCase):
 
         with self.assertRaises(MaxTriesExceededError):
             self.login.authenticate(wrong)
+    
+    def test_authenticate_with_non_fingerprint(self) -> None:
+        """authenticate should return False when given a non-Fingerprint."""
+        self.assertFalse(self.login.authenticate("not a fingerprint")) # type: ignore[arg-type]
+    
+    def test_max_tries_one(self) -> None:
+        """Ensure lockout occurs correctly when max_tries is 1."""
+        wrong = Fingerprint([["X", "Y"], ["Z", "W"]], "Other", 2024, 2, 2)
+        login = Login(self.original, max_tries=1)
+
+        with self.assertRaises(MaxTriesExceededError):
+            login.authenticate(wrong)
