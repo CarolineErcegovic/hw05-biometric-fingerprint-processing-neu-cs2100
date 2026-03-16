@@ -65,3 +65,21 @@ class TestFingerprint(unittest.TestCase):
         fp2 = Fingerprint(data2, "Mini", 2025, 1, 1)
 
         self.assertFalse(fp1 == fp2)
+
+    def test_eq_with_non_fingerprint(self) -> None:
+        """Fingerprint should not equal objects of other types."""
+        data = [["A", "B"], ["C", "D"]]
+        fp = Fingerprint(data, "Mini", 2025, 2, 2)
+
+        self.assertFalse(fp == "not a fingerprint")
+    
+    def test_threshold_boundary(self) -> None:
+        """Test equality exactly at the threshold."""
+        data1 = [["A", "B"], ["C", "D"]]
+        data2 = [["A", "B"], ["C", "X"]]  # 3/4 match = 0.75
+
+        fp1 = Fingerprint(data1, "Mini", 2025, 2, 2)
+        fp2 = Fingerprint(data2, "Mini", 2025, 2, 2)
+
+        Fingerprint.match_threshold = 0.75
+        self.assertTrue(fp1 == fp2)
